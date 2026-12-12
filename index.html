@@ -32,6 +32,11 @@ body{margin:0;background:var(--bg);color:var(--t2);font-family:var(--mono);font-
 .chips{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 12px}
 .qc{border:1px solid rgba(69,225,255,.38);color:var(--cy);border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;user-select:none}
 .qc:hover{border-color:rgba(69,225,255,.75)}
+.latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:10px}
+.latest a{color:var(--cy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#346579}
+.latest a:first-child{color:var(--gr)}
+.latest a:hover{color:var(--tx)}
+.latest a:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
 .hist{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 6px 14px 0;line-height:1.9;scrollbar-width:thin;scrollbar-color:#1b2c3b transparent}
 .hist::-webkit-scrollbar{width:8px}
 .hist::-webkit-scrollbar-track{background:transparent}
@@ -80,6 +85,8 @@ footer{flex:0 0 auto;border-top:1px solid #12202c;padding:11px 0;font-size:12.5p
 footer a{color:var(--cy);text-decoration:none}
 @media(max-width:560px){
 .wrap{padding:0 12px}
+.latest a{display:inline-flex;align-items:center;min-height:44px}
+.chips{gap:6px;padding:8px 0}
 .cvr{flex-direction:column;gap:3px}
 .cvr .y{flex:none}
 .cvh a{margin-left:0}
@@ -91,7 +98,7 @@ footer a{color:var(--cy);text-decoration:none}
 <div class="hd"><span style="color:var(--cy)">bash</span><span>—</span><span>oleg miagkov · lead data engineer · terminal site</span><span style="margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--gr);font-size:12px"><span class="dot"></span>tty1</span></div>
 <div class="chips">
 <span class="dim" style="font-size:12.5px">try:</span>
-<span class="qc" tabindex="0" role="button">help</span><span class="qc" tabindex="0" role="button">whoami</span><span class="qc" tabindex="0" role="button">about</span><span class="qc" tabindex="0" role="button">cv</span><span class="qc" tabindex="0" role="button">cat stack.txt</span><span class="qc" tabindex="0" role="button">ls projects/</span><span class="qc" tabindex="0" role="button">contact</span><span class="qc" tabindex="0" role="button">sudo hire</span>
+<span class="qc" tabindex="0" role="button">help</span><span class="qc" tabindex="0" role="button">whoami</span><span class="qc" tabindex="0" role="button">about</span><span class="qc" tabindex="0" role="button">cv</span><span class="qc" tabindex="0" role="button">cat stack.txt</span><span class="qc" tabindex="0" role="button">ls projects/</span><span class="qc" tabindex="0" role="button">ls notes/</span><span class="qc" tabindex="0" role="button">contact</span><span class="qc" tabindex="0" role="button">sudo hire</span>
 </div>
 <div class="hist" id="hist" aria-live="polite">
 <div class="ln"><span class="pr">omiagkov@prod:~$</span> <span class="in">whoami</span></div>
@@ -100,6 +107,7 @@ footer a{color:var(--cy);text-decoration:none}
 <div class="ln dim">team &amp; tech lead · java · scala · go · python</div>
 <div class="ln dim">location: russia · remote-friendly</div>
 <div class="ln ok">status: open to interesting projects ✓</div>
+<div class="latest"><a href="notes/">notes/</a> <span class="dim">· latest</span> <a data-note="synloq-review" href="notes/synloq-review/">Synloq: coding-agent chats that review each other →</a></div>
 <div class="ln dim" style="padding-top:8px">// type help to explore — or click a chip above</div>
 </div>
 <div class="row"><span class="pr">omiagkov@prod:~$</span><span class="iw"><span id="gh" aria-hidden="true"><span id="ghA"></span><span id="ghB"></span></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command… (help, tab to autocomplete, ↑ history)"></span></div>
@@ -173,7 +181,7 @@ var hist=document.getElementById('hist'),inp=document.getElementById('cmd');
 var LANG='en';
 try{LANG=localStorage.getItem('oomlang')||'en'}catch(e){}
 var CEN={
-help:[['ok','available commands:'],['dim','  whoami         who am i'],['dim','  about          summary from the resume'],['dim','  cv             resume: minimalist + pdf'],['dim','  cat stack.txt  the stack (draws an iceberg)'],['dim','  ls projects/   projects'],['dim','  contact        how to reach me'],['dim','  sudo hire      hire the engineer'],['dim','  lang ru        по-русски'],['dim','  clear          clear the screen'],['dim','tip: tab to complete, arrow keys for history']],
+help:[['ok','available commands:'],['dim','  whoami         who am i'],['dim','  about          summary from the resume'],['dim','  cv             resume: minimalist + pdf'],['dim','  cat stack.txt  the stack (draws an iceberg)'],['dim','  ls projects/   projects'],['dim','  ls notes/      engineering notes'],['dim','  contact        how to reach me'],['dim','  sudo hire      hire the engineer'],['dim','  lang ru        по-русски'],['dim','  clear          clear the screen'],['dim','tip: tab to complete, arrow keys for history']],
 whoami:[['ok','oleg miagkov · tech lead data engineer'],['t','high-load data platforms · fintech · 8+ years'],['dim','team & tech lead · java · scala · go · python'],['dim','location: russia · remote-friendly'],['ok','status: open to interesting projects ✓']],
 about:[['ok','# about'],['t','Experienced data engineer: 8+ years building and optimizing high-load systems in the fintech sector.'],['t','Leading a team of engineers — delivering big data projects in Java, Scala and Python.'],['t','Focus: scalable data architectures and effective solutions for data processing and analytics.'],['dim','Next step — data leadership: shaping data strategy and turning it into business impact.']],
 ls:[['in','projects/'],['t','about.md  stack.txt  contacts  cv.pdf']],
@@ -213,7 +221,7 @@ weather:[['t','prod region: clear · no incidents · light event streaming']],
 lang:[['dim','usage: lang ru · lang en']]
 };
 var CRU={
-help:[['ok','доступные команды:'],['dim','  whoami         кто я'],['dim','  about          описание из резюме'],['dim','  cv             резюме: минимализм + pdf'],['dim','  cat stack.txt  стек (рисует айсберг)'],['dim','  ls projects/   проекты'],['dim','  contact        как связаться'],['dim','  sudo hire      нанять инженера'],['dim','  lang en        switch to english'],['dim','  clear          очистить экран'],['dim','подсказка: tab — дополнение, стрелки — история']],
+help:[['ok','доступные команды:'],['dim','  whoami         кто я'],['dim','  about          описание из резюме'],['dim','  cv             резюме: минимализм + pdf'],['dim','  cat stack.txt  стек (рисует айсберг)'],['dim','  ls projects/   проекты'],['dim','  ls notes/      статьи и заметки'],['dim','  contact        как связаться'],['dim','  sudo hire      нанять инженера'],['dim','  lang en        switch to english'],['dim','  clear          очистить экран'],['dim','подсказка: tab — дополнение, стрелки — история']],
 whoami:[['ok','олег мягков · tech lead data engineer'],['t','высоконагруженные платформы данных · финтех · 8+ лет'],['dim','team & tech lead · java · scala · go · python'],['dim','локация: россия · remote-friendly'],['ok','статус: открыт к интересным проектам ✓']],
 about:[['ok','# обо мне'],['t','Опытный дата-инженер: 8+ лет разработки и оптимизации высоконагруженных систем в финтех-секторе.'],['t','Руковожу командой разработчиков — реализую проекты по обработке больших данных на Java, Scala и Python.'],['t','Специализация: масштабируемые архитектуры данных и эффективные решения для анализа и обработки информации.'],['dim','Следующий шаг — лидерство в данных: формировать дата-стратегию и превращать её в бизнес-результат.']],
 ls:[['in','projects/'],['t','about.md  stack.txt  contacts  cv.pdf']],
@@ -291,9 +299,16 @@ if(s.indexOf('projects/')===0)s=s.slice(9);
 return PROJ.indexOf(s)>=0?s:null;
 }
 var CANDS=['help','whoami','about','cv','cat stack.txt','stack','ls','ls projects/','cat projects/ucb-platform','cat projects/media-data-platform','cat projects/payments-analytics','cat projects/gcp-migration','cat ucb-platform','cat media-data-platform','cat payments-analytics','cat gcp-migration','ucb-platform/','media-data-platform/','payments-analytics/','gcp-migration/','contact','sudo hire','clear','date','pwd','neofetch','history','lang ru','lang en','exit'];
+var notes=Array.from(document.querySelectorAll('.latest [data-note]'));
+var noteCommands=notes.map(function(link){return 'cat notes/'+link.dataset.note+'.md'});
+CANDS.push('ls notes/','notes');
+CANDS=CANDS.concat(noteCommands);
 var H=[],hi=0;
 var KNX=['cat stack.txt','stack','cv','resume','contact','date','history','neofetch','sl','fortune','tail -f career.log','tail -f','tail','clear','lang','lang ru','lang en'];
+var noteList=['notes','notes/','ls notes','ls notes/'];
 function tname(s){
+if(noteList.indexOf(s)>=0)return 'ls notes/';
+if(noteCommands.indexOf(s)>=0)return s;
 if(s.indexOf('echo')===0)return 'echo';
 if(s.indexOf('kill')===0)return 'kill';
 if(s.indexOf('chmod')===0)return 'chmod';
@@ -352,9 +367,23 @@ hist.appendChild(d);
 });
 add('dim',T[LANG].ph);
 }
+function addNotes(){
+notes.forEach(function(link){
+var row=document.createElement('div');row.className='latest';
+var a=link.cloneNode(true);a.hidden=false;
+a.textContent=link.dataset.note+'.md';
+row.appendChild(a);
+row.appendChild(document.createTextNode(link.textContent));
+hist.appendChild(row);
+});
+var archive=document.createElement('a');archive.href='notes/';archive.className='in';
+archive.textContent=LANG==='ru'?'Все статьи →':'All notes →';hist.appendChild(archive);
+}
 function addLs(){
 var d=document.createElement('div');d.className='ln';
 d.appendChild(clickSpan('projects/','in',function(){run('ls projects/')}));
+d.appendChild(document.createTextNode('  '));
+d.appendChild(clickSpan('notes/','in',function(){run('ls notes/')}));
 hist.appendChild(d);
 var f=document.createElement('div');f.className='ln';
 [['about.md','about'],['stack.txt','cat stack.txt'],['contacts','contact'],['cv.pdf','cv']].forEach(function(r,i){
@@ -415,6 +444,10 @@ addContact();
 addLs();
 }else if(cmd==='ls projects/'||cmd==='ls projects'){
 addProjects();
+}else if(noteList.indexOf(cmd)>=0){
+addNotes();
+}else if(noteCommands.indexOf(cmd)>=0){
+location.assign(notes[noteCommands.indexOf(cmd)].href);
 }else if(cmd==='history'){
 H.forEach(function(h,i){add('t',('   '+(i+1)).slice(-4)+'  '+h)});
 }else if(cmd==='neofetch'){
@@ -484,7 +517,7 @@ function fromHash(){
 var h='';
 try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=location.hash.slice(1)}
 h=h.replace(/\+/g,' ').trim();
-if(h)run(h,true);
+if(h)run(h,noteList.indexOf(h)<0);
 }
 window.addEventListener('hashchange',fromHash);
 fromHash();

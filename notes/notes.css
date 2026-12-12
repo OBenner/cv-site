@@ -1,0 +1,38 @@
+/* Same terminal palette as the home page; prose scrolls with the document. */
+:root{--bg:#060a10;--pn:#0a121b;--bd:#1b2c3b;--gr:#3dffa0;--cy:#45e1ff;--pk:#ff4fa3;--tx:#eaf6ff;--t2:#a8c0d3;--mu:#7d93a6;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--bg)}
+body{max-width:760px;margin:auto;padding:0 clamp(18px,4vw,36px) 48px;color:#c6d9e7;font:18px/1.7 var(--sans);overflow-wrap:anywhere}
+a{color:var(--cy);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#346579}
+a:hover{color:var(--tx);text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--gr);outline-offset:4px}
+nav,footer,.meta,.byline,dt,figcaption{font:14px/1.6 var(--mono);color:#92aabd}
+nav,footer{display:flex;align-items:center;gap:0 .6em;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--bd)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:first-child,.meta,dt:last-of-type{color:var(--gr)}
+footer{justify-content:space-between;margin-top:3em;border-bottom:0;border-top:1px solid var(--bd)}
+header{margin:clamp(34px,7vw,62px) 0 32px}
+h1,h2{color:var(--tx);line-height:1.15;text-wrap:balance;letter-spacing:-.03em}
+h1{font-size:clamp(31px,5vw,46px);margin:.36em 0 .45em}
+h2{font-size:clamp(23px,3vw,28px);margin:1.7em 0 .5em}
+.meta span{margin:0 .4em;color:var(--mu)}
+time{color:var(--t2)}
+article>.meta+h2{margin-top:.45em;line-height:1.28}
+p{margin:1em 0;text-wrap:pretty}
+blockquote{margin:1.25em 0;color:var(--tx);font:italic 1.28em/1.5 Georgia,serif}
+code{font: .91em var(--mono);color:var(--gr)}
+figure{margin:1.7em 0;padding:1.2em 0;border-block:1px solid var(--bd)}
+dl{margin:0}
+dt{color:var(--cy);margin-top:1.2em}
+dd{margin:.25em 0 0;font:16px/1.65 var(--mono)}
+@media(max-width:560px){body{font-size:17px}nav,footer,dt,figcaption,.meta,.byline{font-size:13px}dd{font-size:15px}}
+
+/* diagram in the synloq article */
+figure svg{display:block;width:100%;height:auto;color:#c6d9e7;font:13px var(--mono)}
+.bx{fill:none;stroke:#346579;stroke-width:1.5;rx:6}
+.ttl{fill:var(--tx);font-size:14px;font-weight:bold}
+.sub{fill:var(--mu);font-size:12px}
+.lbl{fill:var(--t2);font-size:11px}
+.ar{stroke:var(--cy);stroke-width:1.5;fill:none;marker-end:url(#ar)}
+.ar.dash{stroke-dasharray:5 4}
+@media(max-width:560px){figure svg{font-size:12px}}
